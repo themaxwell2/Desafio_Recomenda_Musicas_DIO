@@ -42,6 +42,7 @@ CREATE (`Máquina do Tempo`:Musica {GENERO: "TRAP", MUSICA: "Máquina do Tempo"}
 (:CANTOR {CANTOR: "HAIKAISS"})-[:Criou]->(`SEM GRACA`),
 (SINCERAMENTE)<-[:Criou]-(:CANTOR {CANTOR: "SOTAM"})-[:Criou]->(:Musica {GENERO: "FUNK", MUSICA: "SEM PAUSA"})<-[:Curtiu]-(`Usuário`)-[:Curtiu]->(`Te amar demais`:Musica {GENERO: "Love Song", MUSICA: "Te amar demais"})<-[:Favoritou]-(`Usuário`),
 (:CANTOR {CANTOR: "SODRÉ"})-[:Criou]->(`Te amar demais`)
+
 3. Aperte em "RUN"
 
 
