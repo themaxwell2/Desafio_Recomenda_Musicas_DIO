@@ -33,16 +33,45 @@ Como executar
 
 2. Execute o script:
 
-CREATE (`Máquina do Tempo`:Musica {GENERO: "TRAP", MUSICA: "Máquina do Tempo"})-[:Recomendacao]->(`Usuário`:Cliente {NOME: "USUARIO"})-[:Favoritou]->(`Anos Luz`:Musica {GENERO: "TRAP", MUSICA: "Anos Luz"})<-[:Curtiu]-(`Usuário`)-[:Curtiu]->(`PAPEL DE PAREDE`:Musica {GENERO: "TRAP", MUSICA: "PAPEL DE PAREDE"})<-[:Favoritou]-(`Usuário`)<-[:Recomendacao]-(:Musica {GENERO: "PAGODE", MUSICA: "Até que durou"})<-[:Criou]-(:CANTOR {CANTOR: "Péricles"}),
-(`Máquina do Tempo`)<-[:Criou]-(:CANTOR {CANTOR: "Matuê"})-[:Criou]->(`Anos Luz`),
-(:CANTOR {CANTOR: "WIU"})-[:Criou]->(`PAPEL DE PAREDE`),
-(:CANTOR {CANTOR: "Ferrugem"})-[:Criou]->(:Musica {GENERO: "PAGODE", MUSICA: "Sinto Sua falta"})<-[:Curtiu]-(`Usuário`)<-[:Recomendacao]-(NAV:Musica {GENERO: "TRAP", MUSICA: "NAV"}),
-(:CANTOR {CANTOR: "JOVEM DEX"})-[:Criou]->(NAV),
-(:CANTOR {CANTOR: "Pixote"})-[:Criou]->(:Musica {GENERO: "PAGODE", MUSICA: "Nem de graca"})-[:Recomendacao]->(`Usuário`)-[:Curtiu]->(`SEM GRACA`:Musica {GENERO: "RAP", MUSICA: "SEM GRACA"})<-[:Favoritou]-(`Usuário`)<-[:Recomendacao]-(SINCERAMENTE:Musica {GENERO: "FUNK", MUSICA: "SINCERAMENTE"}),
-(:CANTOR {CANTOR: "HAIKAISS"})-[:Criou]->(`SEM GRACA`),
-(SINCERAMENTE)<-[:Criou]-(:CANTOR {CANTOR: "SOTAM"})-[:Criou]->(:Musica {GENERO: "FUNK", MUSICA: "SEM PAUSA"})<-[:Curtiu]-(`Usuário`)-[:Curtiu]->(`Te amar demais`:Musica {GENERO: "Love Song", MUSICA: "Te amar demais"})<-[:Favoritou]-(`Usuário`),
-(:CANTOR {CANTOR: "SODRÉ"})-[:Criou]->(`Te amar demais`)
+CREATE
+  (m_tempo:Musica {GENERO: "TRAP", MUSICA: "Máquina do Tempo"})-[:Recomendacao]->(usuario:Cliente {NOME: "USUARIO"}),
+  (usuario)-[:Favoritou]->(m_anos_luz:Musica {GENERO: "TRAP", MUSICA: "Anos Luz"}),
+  (usuario)-[:Curtiu]->(m_anos_luz),
+  (usuario)-[:Curtiu]->(m_papel:Musica {GENERO: "TRAP", MUSICA: "PAPEL DE PAREDE"}),
+  (usuario)-[:Favoritou]->(m_papel),
+  (m_ate_que_durou:Musica {GENERO: "PAGODE", MUSICA: "Até que durou"})-[:Recomendacao]->(usuario),
+  (:CANTOR {CANTOR: "Péricles"})-[:Criou]->(m_ate_que_durou),
 
+  (c_matue:CANTOR {CANTOR: "Matuê"})-[:Criou]->(m_tempo),
+  (c_matue)-[:Criou]->(m_anos_luz),
+  (:CANTOR {CANTOR: "WIU"})-[:Criou]->(m_papel),
+
+  (m_sinto:Musica {GENERO: "PAGODE", MUSICA: "Sinto Sua falta"})-[:Recomendacao]->(usuario),
+  (usuario)-[:Curtiu]->(m_sinto),
+  (:CANTOR {CANTOR: "Ferrugem"})-[:Criou]->(m_sinto),
+
+  (m_nav:Musica {GENERO: "TRAP", MUSICA: "NAV"})-[:Recomendacao]->(usuario),
+  (:CANTOR {CANTOR: "JOVEM DEX"})-[:Criou]->(m_nav),
+
+  (m_nem_de_graca:Musica {GENERO: "PAGODE", MUSICA: "Nem de graca"})-[:Recomendacao]->(usuario),
+  (:CANTOR {CANTOR: "Pixote"})-[:Criou]->(m_nem_de_graca),
+
+  (m_sem_graca:Musica {GENERO: "RAP", MUSICA: "SEM GRACA"})-[:Recomendacao]->(usuario),
+  (usuario)-[:Curtiu]->(m_sem_graca),
+  (usuario)-[:Favoritou]->(m_sem_graca),
+  (:CANTOR {CANTOR: "HAIKAISS"})-[:Criou]->(m_sem_graca),
+
+  (m_sinceramente:Musica {GENERO: "FUNK", MUSICA: "SINCERAMENTE"})-[:Recomendacao]->(usuario),
+  (c_sotam:CANTOR {CANTOR: "SOTAM"})-[:Criou]->(m_sinceramente),
+
+  (m_sem_pausa:Musica {GENERO: "FUNK", MUSICA: "SEM PAUSA"})-[:Recomendacao]->(usuario),
+  (usuario)-[:Curtiu]->(m_sem_pausa),
+  (c_sotam)-[:Criou]->(m_sem_pausa),
+
+  (m_te_amar:Musica {GENERO: "Love Song", MUSICA: "Te amar demais"})-[:Recomendacao]->(usuario),
+  (usuario)-[:Curtiu]->(m_te_amar),
+  (usuario)-[:Favoritou]->(m_te_amar),
+  (:CANTOR {CANTOR: "SODRÉ"})-[:Criou]->(m_te_amar);
 3. Aperte em "RUN"
 
 
